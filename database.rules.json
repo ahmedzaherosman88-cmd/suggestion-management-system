@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "suggestions": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'admin' || data.child('authorId').val() == auth.uid)",
+      "$suggestionId": {
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'admin' || (!data.exists() && newData.child('authorId').val() == auth.uid))"
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('role').val() == 'admin')",
+        ".write": "auth != null && auth.uid == $uid && !data.exists()"
+      }
+    }
+  }
+}
